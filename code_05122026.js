@@ -65,7 +65,4 @@ s.realm = Math.max(0, Math.min(4, Number(s.realm) || 0));
 s.xp = Math.max(0, Math.min(99, Number(s.xp) || 0));
 s.hp = Math.max(0, Math.min(s.maxHp, Number(s.hp) || s.maxHp));
 s.gold = Math.max(0, Number(s.gold) || 0);
-s.area = Math.max(0, Math.min(2, Number(s.area) || 0));
-s.x = Math.max(22, Math.min(698, Number(s.x) || 360));
-s.y = Math.max(35, Math.min(398, Number(s.y) || 250));
-s.items = Array.isArray(s.items) ? s.items.filter(i
+s.area
