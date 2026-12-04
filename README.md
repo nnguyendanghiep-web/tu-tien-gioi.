@@ -1,16 +1,17 @@
-# Tu Tiên Giới — Pixel RPG
+TIÊN LỘ – PIXEL REALM (bản nền 1.0)
 
-## Chạy thử
-Mở `index.html` bằng trình duyệt hoặc tải toàn bộ thư mục lên GitHub Pages.
+Cách chạy:
+- Giải nén ZIP.
+- Mở index.html bằng trình duyệt hoặc tải 3 tệp index.html, style.css, game.js lên thư mục gốc GitHub Pages.
 
-## Đưa game lên GitHub Pages
-1. Tạo repository mới trên GitHub.
-2. Upload toàn bộ 4 file: `index.html`, `style.css`, `game.js`, `manifest.json`.
-3. Vào Settings → Pages.
-4. Chọn Deploy from a branch → main → /(root) → Save.
-5. Đợi GitHub cấp đường dẫn website.
+Điều khiển:
+- Kéo cần điều khiển tròn bên trái để di chuyển nhân vật.
+- TƯƠNG TÁC: thu thập vật phẩm ở Linh Thảo Cốc.
+- PHÁP THUẬT: bắt đầu/kết thúc thử thách linh thú theo lượt.
+- TU LUYỆN: tăng tu vi.
+- Các mục bên dưới mở hồ sơ, túi đồ, nhiệm vụ và bản đồ.
 
-## Hiện trạng
-Bản 0.2 là game trình duyệt một người chơi, tiến trình lưu cục bộ bằng localStorage.
-Chưa có đăng nhập thật, đồng bộ nhiều thiết bị, multiplayer, máy chủ hay chống gian lận.
-Các tính năng online cần backend và cơ sở dữ liệu riêng trước khi phát hành công khai.
+Lưu ý:
+- Đây là bản game trình duyệt một người chơi, lưu tiến trình trong bộ nhớ trình duyệt của thiết bị.
+- Bản này là nền gameplay mới với đồ họa pixel tự vẽ, không sao chép mã nguồn hoặc tài sản của trang tham khảo.
+- Âm thanh và nhiều hệ thống nâng cao sẽ được bổ sung sau.
