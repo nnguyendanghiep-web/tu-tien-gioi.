@@ -12,7 +12,7 @@ s.x=Math.max(22,Math.min(698,Number(s.x)||360)); s.y=Math.max(35,Math.min(398,Nu
 s.items=Array.isArray(s.items)?s.items.filter(i=>i&&typeof i.name==='string').map(i=>({name:i.name,desc:String(i.desc||''),qty:Math.max(0,Number(i.qty)||0)})):defaults.items.map(i=>({...i}));
 s.logs=Array.isArray(s.logs)?s.logs.filter(v=>typeof v==='string').slice(0,12):[];
 const realms=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh'];const areas=[{name:'Thanh Vân Sơn',short:'Thanh Vân',weather:'☀ Trời quang',desc:'Khu vực an toàn'},{name:'Linh Thảo Cốc',short:'Linh Thảo',weather:'☁ Sương mỏng',desc:'Thung lũng linh khí'},{name:'Tĩnh Tâm Hồ',short:'Tĩnh Tâm',weather:'✧ Linh quang',desc:'Hồ nước tĩnh lặng'}];
-let keys={x:0,y:0},last=0,toastTimer=0,enemy=null,attackCooldown=0,walkFrame=0,facing=1,npcTalked=!!s.npcTalked,moveSaveTicks=0;
+let keys={x:0,y:0},last=0,toastTimer=0,enemy=null,attackCooldown=0,walkFrame=0,facing=1,npcTalked=!!s.npcTalked,moveSaveTicks=0,stepDistance=0;
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(s));}catch(e){console.warn('Không thể lưu tiến trình',e);}}
 function addItem(name,desc,qty=1){const found=s.items.find(it=>it.name===name);if(found)found.qty+=qty;else s.items.push({name,desc,qty});}
 function log(t){s.logs.unshift(t);s.logs=s.logs.slice(0,12);$('log').innerHTML=s.logs.map(v=>`<div>✧ ${v}</div>`).join('');save();}
@@ -61,8 +61,20 @@ rect(px-10-step,py-3,4,11,'#294c79');rect(px+6+step,py-3,4,11,'#294c79');
 for(let i=0;i<12;i++){let x=(i*67+22)%720,y=(i*53+20)%420;rect(x,y,2,2,'#f5e7a4');}
 if(enemy){rect(570,300,22,18,'#776c54');rect(575,286,12,15,'#8d8061');rect(574,291,3,3,'#f2cf77');rect(585,291,3,3,'#f2cf77');rect(555,278,54,5,'#26343a');rect(556,279,Math.max(0,52*enemy.hp/enemy.maxHp),3,'#d86d68');}
 }
-function move(dx,dy){if(Math.abs(dx)>0.05)facing=dx<0?-1:1;walkFrame+=0.45;s.x=Math.max(22,Math.min(698,s.x+dx));s.y=Math.max(35,Math.min(398,s.y+dy));s.steps++;if(s.steps===20)log('Bạn đã hoàn thành mục tiêu khám phá đầu tiên.');if(++moveSaveTicks>=18){moveSaveTicks=0;save();}draw();}
-function loop(t){if(t-last>55){if(keys.x||keys.y)move(keys.x*3,keys.y*3);last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+function move(dx,dy){
+  if(Math.abs(dx)>0.05)facing=dx<0?-1:1;
+  const oldX=s.x,oldY=s.y;
+  s.x=Math.max(22,Math.min(698,s.x+dx));s.y=Math.max(35,Math.min(398,s.y+dy));
+  const travelled=Math.hypot(s.x-oldX,s.y-oldY);
+  if(travelled>0){
+    walkFrame+=0.45;stepDistance+=travelled;
+    const gained=Math.floor(stepDistance/18);
+    if(gained>0){const before=s.steps;s.steps+=gained;stepDistance%=18;if(before<20&&s.steps>=20){log('Bạn đã hoàn thành mục tiêu khám phá đầu tiên.');render();}}
+    if(++moveSaveTicks>=18){moveSaveTicks=0;save();}
+  }
+  draw();
+}
+function loop(t){if(t-last>55){if(keys.x||keys.y){const len=Math.hypot(keys.x,keys.y)||1;move(keys.x/len*3,keys.y/len*3);}last=t;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
 // Joystick cảm ứng ổn định cho Android bằng Pointer Events + pointer capture.
 const base=$('joyBase'),knob=$('joyKnob');let joyId=null;
 function joyMove(e){if(joyId!==e.pointerId)return;const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=Math.max(12,(r.width-42)/2),len=Math.hypot(dx,dy)||1;if(len>max){dx=dx/len*max;dy=dy/len*max;}knob.style.transform=`translate(${dx}px,${dy}px)`;keys.x=Math.abs(dx)<4?0:dx/max;keys.y=Math.abs(dy)<4?0:dy/max;}
@@ -86,5 +98,5 @@ $('soundBtn').disabled=true;
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content:not(.journal)').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));}));
 document.addEventListener('click',e=>{let a=e.target.closest('[data-area]');if(a){s.area=Number(a.dataset.area);s.x=360;s.y=250;enemy=false;log('Bạn đã đến '+areas[s.area].name+'.');render();draw();}let u=e.target.closest('[data-use]');if(u){let it=s.items[Number(u.dataset.use)];if(it&&it.qty>0){it.qty--;s.hp=Math.min(100,s.hp+30);log('Dùng linh thảo: sinh lực hồi phục.');render();}}});
 $('renameBtn').addEventListener('click',()=>{let n=prompt('Nhập đạo hiệu mới:',s.name);if(n&&n.trim()){s.name=n.trim().slice(0,18);render();log('Đạo hiệu đã đổi thành '+s.name+'.');}});
-render();draw();save();if(!s.logs.length)log('Bắt đầu hành trình tại Thanh Vân Sơn.');
+render();draw();save();if(!s.logs.length)log('Bắt đầu hành trình tại Thanh Vân Sơn.');window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save();});
 })();
