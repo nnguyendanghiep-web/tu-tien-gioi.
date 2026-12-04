@@ -6,9 +6,10 @@ const LOCATIONS=[
  {id:'forest',name:'Linh Thú Sâm Lâm',level:2,desc:'Rừng sâu có yêu thú và linh thảo.'},
  {id:'cave',name:'Hàn Băng Bí Cảnh',level:4,desc:'Bí cảnh nguy hiểm, phần thưởng tốt.'}
 ];
-const DEFAULT={name:'Vô Danh',level:1,realm:0,xp:0,gold:30,hp:100,maxHp:100,herbs:3,potions:1,attack:12,defense:2,kills:0,steps:0,area:'mountain',questClaimed:{},inventory:{'Linh thảo':3,'Hồi huyết đan':1},lastSeen:Date.now()};
+const DEFAULT={name:'Vô Danh',level:1,realm:0,xp:0,totalXp:0,gold:30,hp:100,maxHp:100,herbs:3,potions:1,attack:12,defense:2,kills:0,steps:0,area:'mountain',questClaimed:{},inventory:{'Linh thảo':3,'Hồi huyết đan':1},root:'Trung phẩm',method:0,cultivationCount:0,lastSeen:Date.now()};
 let data=load(),player={x:320,y:185},enemy=null,logLines=[],sound=false,lastMove=0;
-function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem('tutien_save')||'{}')};}catch{return {...DEFAULT};}}
+const METHODS=[{name:'Tĩnh Tâm Quyết',bonus:0,desc:'Ổn định, dễ tu luyện'},{name:'Thanh Tâm Công',bonus:6,desc:'Tăng hiệu quả hấp thu linh khí'},{name:'Tụ Linh Chân Kinh',bonus:12,desc:'Hiệu quả cao, cần tập trung'}];
+function load(){try{const old=JSON.parse(localStorage.getItem('tutien_save')||'{}');return {...DEFAULT,...old,questClaimed:{...DEFAULT.questClaimed,...(old.questClaimed||{})},inventory:{...DEFAULT.inventory,...(old.inventory||{})},totalXp:old.totalXp??old.xp??0};}catch{return {...DEFAULT};}}
 function save(){data.lastSeen=Date.now();localStorage.setItem('tutien_save',JSON.stringify(data));render();}
 function log(s){logLines.unshift(s);logLines=logLines.slice(0,14);$('log').innerHTML=logLines.map(x=>'<div>• '+escapeHtml(x)+'</div>').join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -17,15 +18,17 @@ function render(){
  $('playerName').textContent=data.name;$('realm').textContent=REALMS[data.realm];$('level').textContent=data.level;$('gold').textContent=data.gold;
  $('hpText').textContent=data.hp+'/'+data.maxHp;$('hpBar').style.width=(100*data.hp/data.maxHp)+'%';
  $('xpText').textContent=data.xp+'/'+needXp();$('xpBar').style.width=(100*data.xp/needXp())+'%';
+ $('methodName').textContent=METHODS[data.method||0].name;$('methodDesc').textContent=METHODS[data.method||0].desc;$('cultivateCount').textContent=data.cultivationCount||0;
  $('areaName').textContent=LOCATIONS.find(x=>x.id===data.area).name;$('coords').textContent='Bước chân: '+data.steps;
  $('enemyStatus').textContent=enemy?'Yêu thú xuất hiện!':'Không có địch';
  $('characterInfo').innerHTML=[
- ['Đạo hiệu',data.name],['Cảnh giới',REALMS[data.realm]],['Cấp độ',data.level],['Tu vi',data.xp+'/'+needXp()],['Sinh lực',data.hp+'/'+data.maxHp],['Công kích',data.attack],['Phòng ngự',data.defense],['Yêu thú đã hạ',data.kills]
+ ['Đạo hiệu',data.name],['Cảnh giới',REALMS[data.realm]],['Cấp độ',data.level],['Tu vi hiện tại',data.xp+'/'+needXp()],['Tổng tu vi tích lũy',data.totalXp],['Căn cốt',data.root||'Trung phẩm'],['Tâm pháp',METHODS[data.method||0].name],['Sinh lực',data.hp+'/'+data.maxHp],['Công kích',data.attack],['Phòng ngự',data.defense],['Số lần tu luyện',data.cultivationCount||0],['Yêu thú đã hạ',data.kills]
  ].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
  renderInventory();renderQuests();renderLocations();
 }
-function gainXp(n){data.xp+=n;log('Nhận '+n+' điểm tu vi.');}
-function cultivate(){let n=18+Math.floor(Math.random()*13);gainXp(n);$('cultivationInfo').textContent='Bạn vận công hấp thu linh khí, nhận '+n+' tu vi.';save();}
+function gainXp(n){data.xp+=n;data.totalXp=(data.totalXp||0)+n;let leveled=false;while(data.totalXp>=data.level*120){data.totalXp-=data.level*120;data.level++;data.maxHp+=8;data.hp=Math.min(data.maxHp,data.hp+8);data.attack+=1;leveled=true;}log('Nhận '+n+' điểm tu vi.');if(leveled)log('Đột phá cấp độ '+data.level+'! Sinh lực và công kích tăng.');}
+function cultivate(){let method=METHODS[data.method||0],rootBonus=data.root==='Thiên phẩm'?8:data.root==='Thượng phẩm'?5:data.root==='Trung phẩm'?2:0;let n=18+Math.floor(Math.random()*13)+method.bonus+rootBonus;data.cultivationCount=(data.cultivationCount||0)+1;gainXp(n);$('cultivationInfo').textContent='Vận hành '+method.name+', hấp thu được '+n+' tu vi. Đã tu luyện '+data.cultivationCount+' lần.';save();}
+function changeMethod(){data.method=((data.method||0)+1)%METHODS.length;log('Đổi tâm pháp: '+METHODS[data.method].name+'.');$('cultivationInfo').textContent='Đã chuyển sang '+METHODS[data.method].name+' — '+METHODS[data.method].desc+'.';save();}
 function breakthrough(){
  if(data.realm>=REALMS.length-1){log('Bạn đã đạt cảnh giới tối cao.');return;}
  let req=needXp();
@@ -87,7 +90,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
  document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));
 });
-$('cultivateBtn').onclick=()=>{data.questCult=(data.questCult||0)+1;cultivate();};
+$('cultivateBtn').onclick=()=>{data.questCult=(data.questCult||0)+1;cultivate();};$('methodBtn').onclick=changeMethod;
 $('breakBtn').onclick=breakthrough;$('healBtn').onclick=heal;$('attackBtn').onclick=attack;$('interactBtn').onclick=interact;
 $('renameBtn').onclick=()=>{let n=prompt('Nhập đạo hiệu mới:',data.name);if(n&&n.trim()){data.name=n.trim().slice(0,18);save();log('Đạo hiệu đã thay đổi.');}};
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='Âm thanh: '+(sound?'ON':'OFF');log('Âm thanh giao diện '+(sound?'đã bật':'đã tắt')+'.');};
