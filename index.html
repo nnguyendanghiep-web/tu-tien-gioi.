@@ -23,7 +23,19 @@
       <div class="scene-label" id="locationName">Thanh Vân Sơn</div>
     </section>
 
-    <section class="profile panel">
+
+    <section class="move-panel panel">
+      <div class="move-title">Di chuyển nhân vật</div>
+      <div class="move-pad">
+        <button class="move-key up" data-move="up" aria-label="Đi lên">▲</button>
+        <button class="move-key left" data-move="left" aria-label="Sang trái">◀</button>
+        <button class="move-key center" disabled>✦</button>
+        <button class="move-key right" data-move="right" aria-label="Sang phải">▶</button>
+        <button class="move-key down" data-move="down" aria-label="Đi xuống">▼</button>
+      </div>
+      <small class="move-hint">Có thể dùng cả phím mũi tên trên bàn phím.</small>
+    </section>
+\n    <section class="profile panel">
       <div class="avatar">修</div>
       <div class="profile-main">
         <div class="name-line"><strong id="playerName">Vô Danh</strong><button class="tiny-btn" id="renameBtn">Đổi tên</button></div>
@@ -63,7 +75,8 @@
     </section>
 
     <nav class="bottom-nav">
-      <button class="active">🏠<span>Đạo tràng</span></button>
+      <button class="active" id="homeNav">🏠<span>Đạo tràng</span></button>
+      <button id="characterBtn">🧙<span>Nhân vật</span></button>
       <button id="bagBtn">🎒<span>Túi đồ</span></button>
       <button id="questBtn">📜<span>Nhiệm vụ</span></button>
     </nav>

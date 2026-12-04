@@ -17,6 +17,24 @@ try{s={...fresh,...JSON.parse(localStorage.getItem("tutien_save")||"{}")};s.loot
 catch(e){s={...fresh,loot:{...fresh.loot},enemy:{...fresh.enemy}}}
 function save(){localStorage.setItem("tutien_save",JSON.stringify(s));$("saveState").textContent="Đã lưu";setTimeout(()=>$("saveState").textContent="Tự lưu",1200)}
 function realmText(){return `${realms[s.realm].name} tầng ${s.stage}`}
+let playerPos = {x:45,y:0};
+function movePlayer(dir){
+ const step=5;
+ if(dir==="left")playerPos.x=Math.max(3,playerPos.x-step);
+ if(dir==="right")playerPos.x=Math.min(88,playerPos.x+step);
+ if(dir==="up")playerPos.y=Math.max(-18,playerPos.y-step);
+ if(dir==="down")playerPos.y=Math.min(0,playerPos.y+step);
+ const p=document.querySelector(".player");
+ if(p){p.style.left=playerPos.x+"%";p.style.bottom=(35+playerPos.y)+"px";}
+}
+document.querySelectorAll("[data-move]").forEach(b=>{
+ const run=()=>movePlayer(b.dataset.move);
+ b.addEventListener("click",run);
+});
+document.addEventListener("keydown",e=>{
+ const keys={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+ if(keys[e.key]){e.preventDefault();movePlayer(keys[e.key]);}
+});
 function render(){
  $("playerName").textContent=s.name;$("realmName").textContent=realmText();
  $("hpText").textContent=`${s.hp} / ${s.maxHp}`;$("qiText").textContent=`${s.qi} / 100`;$("xpText").textContent=`${s.xp} / ${realms[s.realm].need}`;
@@ -99,7 +117,9 @@ document.querySelectorAll(".location").forEach(b=>b.onclick=()=>{
 function modal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
 $("closeModal").onclick=()=>$("modal").classList.add("hidden");
 $("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.add("hidden")};
-$("bagBtn").onclick=()=>modal("Túi đồ",`<p>💎 Linh thạch: <b>${s.stones}</b></p><p>🧪 Đan dược hồi phục: <b>${s.potions}</b></p><p>🦴 Yêu thú nha: <b>${s.loot.fang}</b></p><p>🌿 Linh thảo: <b>${s.loot.herb}</b></p><small>Vật phẩm sẽ được dùng trong hệ thống chế tạo ở bản cập nhật sau.</small>`);
-$("questBtn").onclick=()=>modal("Nhiệm vụ",`<p>📜 <b>Con đường tu tiên</b></p><p>Đánh bại 3 yêu thú.</p><p>Tiến độ: <b>${Math.min(3,s.monsters)} / 3</b></p><p>Phần thưởng: 10 linh thạch.</p>${s.monsters>=3?'<button id="claimReward" class="main-btn">Nhận thưởng</button>':'<small>Hãy tìm yêu thú và chiến đấu.</small>'}`);
+$("homeNav").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));$("homeNav").classList.add("active");};
+$("characterBtn").onclick=()=>{document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));$("characterBtn").classList.add("active");modal("Thông tin nhân vật",`<p>Đạo hiệu: <b>${s.name}</b></p><p>Cảnh giới: <b>${realmText()}</b></p><p>Cấp nhân vật: <b>${s.level}</b></p><p>Sức mạnh: <b>${s.power}</b></p><p>HP: <b>${s.hp} / ${s.maxHp}</b></p><p>Yêu thú đã đánh bại: <b>${s.monsters}</b></p>`);};
+$("bagBtn").onclick=()=>{document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));$("bagBtn").classList.add("active");modal("Túi đồ",`<p>💎 Linh thạch: <b>${s.stones}</b></p><p>🧪 Đan dược hồi phục: <b>${s.potions}</b></p><p>🦴 Yêu thú nha: <b>${s.loot.fang}</b></p><p>🌿 Linh thảo: <b>${s.loot.herb}</b></p><small>Vật phẩm sẽ được dùng trong hệ thống chế tạo ở bản cập nhật sau.</small>`);};
+$("questBtn").onclick=()=>{document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));$("questBtn").classList.add("active");modal("Nhiệm vụ",`<p>📜 <b>Con đường tu tiên</b></p><p>Đánh bại 3 yêu thú.</p><p>Tiến độ: <b>${Math.min(3,s.monsters)} / 3</b></p><p>Phần thưởng: 10 linh thạch.</p>${s.monsters>=3?'<button id="claimReward" class="main-btn">Nhận thưởng</button>':'<small>Hãy tìm yêu thú và chiến đấu.</small>'}`);};
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="claimReward"){s.stones+=10;s.monsters-=3;save();render();$("modal").classList.add("hidden");say("Hoàn thành nhiệm vụ! Nhận 10 linh thạch.");}});
 render();save();
