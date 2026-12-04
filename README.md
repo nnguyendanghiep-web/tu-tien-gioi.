@@ -15,3 +15,10 @@ Lưu ý:
 - Đây là bản game trình duyệt một người chơi, lưu tiến trình trong bộ nhớ trình duyệt của thiết bị.
 - Bản này là nền gameplay mới với đồ họa pixel tự vẽ, không sao chép mã nguồn hoặc tài sản của trang tham khảo.
 - Âm thanh và nhiều hệ thống nâng cao sẽ được bổ sung sau.
+
+
+## Phiên bản 1.2
+- Thêm hoạt ảnh đi bộ và hướng quay nhân vật.
+- Thêm Đạo trưởng Thanh Vân tại Thanh Vân Sơn.
+- Thêm nhiệm vụ thu thập 3 linh thảo và phần thưởng.
+- Giữ nguyên khóa lưu tiến trình của bản 1.1.
