@@ -1,88 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101a27">
-<title>TIÊN LỘ – PIXEL REALM</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>TIÊN LỘ PIXEL REALM v3</title>
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<div class="app-shell">
-<header class="topbar">
-  <div class="brand"><span class="brand-mark">☯</span><div><b>TIÊN LỘ</b><small>PIXEL REALM</small></div></div>
-</header>
-<section class="hud">
-  <div class="avatar">道</div>
-  <div class="identity">
-    <b id="playerName">Vô Danh</b>
-    <small id="realm">Phàm Nhân · Tầng 1</small>
-    <div class="meter hp"><i id="hpBar"></i></div>
-    <div class="meter qi"><i id="xpBar"></i></div>
-    <div class="meter energy"><i id="energyBar"></i></div>
-  </div>
-  <div class="hud-values">
-    <span>❤ <b id="hpText">100/100</b></span>
-    <span>✦ <b id="xpText">0/100</b></span>
-    <span>⚡ <b id="energyText">50/50</b></span>
-    <span>◈ <b id="gold">30</b></span>
-  </div>
-</section>
-<main>
-<section class="game-frame">
-  <div class="scene-head"><span><i class="dot"></i><b id="areaName">Thanh Vân Sơn</b></span><span id="weather">☀ Trời quang</span></div>
-  <div class="scene-wrap">
-    <canvas id="world" width="720" height="420"></canvas>
-    <div class="scene-toast" id="toast">Chào mừng đến với Tiên Lộ</div>
-  </div>
-  <div class="scene-foot"><span id="coords">Khu vực an toàn</span><span id="enemyStatus">Không có thử thách gần đây</span></div>
-</section>
-<section class="control-deck">
-  <div class="move-zone"><div class="joy-base" id="joyBase"><div class="joy-knob" id="joyKnob"></div></div><small>KÉO ĐỂ DI CHUYỂN</small></div>
-  <div class="action-zone">
-    <button id="interactBtn" class="action interact"><span>✧</span><small>TƯƠNG TÁC</small></button>
-    <button id="skillBtn" class="action skill"><span>✦</span><small>KỸ NĂNG</small></button>
-    <button id="cultivateBtn" class="action cultivate"><span>☯</span><small>TU LUYỆN</small></button>
-  </div>
-</section>
-<nav class="tabs">
- <button class="tab active" data-tab="home"><span>⌂</span>Đạo tràng</button>
- <button class="tab" data-tab="character"><span>♙</span>Nhân vật</button>
- <button class="tab" data-tab="inventory"><span>▦</span>Túi đồ</button>
- <button class="tab" data-tab="quests"><span>☷</span>Nhiệm vụ</button>
- <button class="tab" data-tab="skills"><span>⚔</span>Kỹ năng</button>
- <button class="tab" data-tab="map"><span>⌖</span>Bản đồ</button>
-</nav>
-<section id="home" class="content panel">
-<div class="section-title"><div><small>HÀNH TRÌNH TU TIÊN</small><h2>Đạo tâm tĩnh lặng</h2></div></div>
-</section>
-<section id="character" class="content panel hidden">
-<div class="section-title"><div><small>HỒ SƠ ĐẠO HỮU</small><h2>Nhân vật</h2></div></div>
-<div class="info-grid" id="characterInfo"></div>
-</section>
-<section id="inventory" class="content panel hidden">
-<div class="section-title"><div><small>VẬT PHẨM ĐANG CÓ</small><h2>Túi càn khôn</h2></div></div>
-<div id="inventoryList" class="item-list"></div>
-</section>
-<section id="quests" class="content panel hidden">
-<div class="section-title"><div><small>MỤC TIÊU HÀNH TRÌNH</small><h2>Nhiệm vụ</h2></div></div>
-<div id="questList"></div>
-</section>
-<section id="skills" class="content panel hidden">
-<div class="section-title"><div><small>BỘ KỸ NĂNG TU TIÊN</small><h2>Kỹ Năng</h2></div></div>
-<div id="skillList" class="item-list"></div>
-</section>
-<section id="map" class="content panel hidden">
-<div class="section-title"><div><small>CÁC VÙNG ĐẤT</small><h2>Bản đồ thế giới</h2></div></div>
-<div id="locations" class="location-list"></div>
-</section>
-<section class="content panel journal">
-<div class="section-title"><div><small>GHI CHÉP</small><h2>Nhật ký hành trình</h2></div></div>
-<div id="log"></div>
-</section>
-</main>
-<footer>TIÊN LỘ · Tiến trình được lưu trên thiết bị này</footer>
-</div>
-<script src="game.js"></script>
+    <div class="container">
+        <h2>TIÊN LỘ PIXEL REALM</h2>
+        <canvas id="gameCanvas" width="700" height="400"></canvas>
+        <div class="ui">
+            <div class="status">
+                <p>❤️ HP: <span id="hpText">100</span> / <span id="maxHpText">100</span></p>
+                <p>⚡ Năng Lượng: <span id="energyText">50</span> / <span id="maxEnergyText">50</span></p>
+                <p>⭐ Cấp: <span id="levelText">1</span> | Tu Vi: <span id="xpText">0</span>/100</p>
+                <p>👹 Quái: <span id="enemyStatus">Chưa xuất hiện</span></p>
+            </div>
+            <div class="buttons">
+                <button id="spawnMonsterBtn">Gọi Quái Vật</button>
+                <button id="skill0Btn">Quang Kích</button>
+                <button id="skill1Btn">Lôi Phục (Khóa Luyện Khí)</button>
+                <button id="skill2Btn">Hỏa Vực (Khóa Trúc Cơ)</button>
+                <button id="levelUpTestBtn">Test Lên Cấp</button>
+            </div>
+            <div class="logBox">
+                <p><b>Nhật ký:</b></p>
+                <div id="log"></div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js?v=3"></script>
 </body>
 </html>
