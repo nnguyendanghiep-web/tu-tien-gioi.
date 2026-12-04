@@ -1,0 +1,8 @@
+{
+ "name":"Tu Tiên Giới Pixel RPG",
+ "short_name":"Tu Tiên Giới",
+ "start_url":"./index.html",
+ "display":"standalone",
+ "background_color":"#101923",
+ "theme_color":"#172b38"
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101923">
+<title>Tu Tiên Giới — Pixel RPG</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">☯ TU TIÊN GIỚI</div><small>PIXEL RPG · BẢN 0.2</small></div>
+  <button id="soundBtn" class="tiny">Âm thanh: OFF</button>
+</header>
+
+<section class="stats">
+  <div class="stat"><span>Đạo hiệu</span><b id="playerName">Vô Danh</b></div>
+  <div class="stat"><span>Cảnh giới</span><b id="realm">Phàm Nhân</b></div>
+  <div class="stat"><span>Cấp độ</span><b id="level">1</b></div>
+  <div class="stat"><span>Linh thạch</span><b id="gold">30</b></div>
+  <div class="wide stat"><span>Sinh lực <b id="hpText">100/100</b></span><div class="bar"><i id="hpBar"></i></div></div>
+  <div class="wide stat"><span>Tu vi <b id="xpText">0/100</b></span><div class="bar"><i id="xpBar"></i></div></div>
+</section>
+
+<main>
+  <section class="world panel">
+    <div class="world-head"><b id="areaName">Thanh Vân Sơn</b><span id="weather">☀ Trời quang</span></div>
+    <canvas id="world" width="640" height="360" aria-label="Bản đồ game"></canvas>
+    <div class="world-foot"><span id="coords">Khu vực an toàn</span><span id="enemyStatus">Không có địch</span></div>
+  </section>
+
+  <section class="controls">
+    <div class="dpad">
+      <button data-move="up" class="up">▲</button>
+      <button data-move="left">◀</button>
+      <button data-move="down">▼</button>
+      <button data-move="right">▶</button>
+    </div>
+    <div class="control-actions">
+      <button class="gold" id="interactBtn">Tương tác</button>
+      <button class="danger" id="attackBtn">⚔ Đánh</button>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="cultivation">Tu luyện</button>
+    <button class="tab" data-tab="character">Nhân vật</button>
+    <button class="tab" data-tab="inventory">Túi đồ</button>
+    <button class="tab" data-tab="quests">Nhiệm vụ</button>
+    <button class="tab" data-tab="worldtab">Bản đồ</button>
+  </nav>
+
+  <section id="cultivation" class="panel tabpage">
+    <h2>🧘 Đạo pháp tu hành</h2>
+    <p class="muted">Tĩnh tâm hấp thu linh khí trời đất, tích lũy tu vi để đột phá cảnh giới.</p>
+    <div class="action-grid">
+      <button id="cultivateBtn" class="primary">🧘 Vận công tu luyện</button>
+      <button id="breakBtn" class="gold">⚡ Thử đột phá</button>
+      <button id="healBtn">🌿 Hồi phục sinh lực</button>
+    </div>
+    <div class="notice" id="cultivationInfo">Linh khí nơi đây khá dồi dào.</div>
+  </section>
+
+  <section id="character" class="panel tabpage hidden">
+    <h2>👤 Thông tin đạo hữu</h2>
+    <div class="rows" id="characterInfo"></div>
+    <button id="renameBtn">Đổi đạo hiệu</button>
+  </section>
+
+  <section id="inventory" class="panel tabpage hidden">
+    <h2>🎒 Túi càn khôn</h2>
+    <div id="inventoryList" class="item-list"></div>
+  </section>
+
+  <section id="quests" class="panel tabpage hidden">
+    <h2>📜 Nhiệm vụ</h2>
+    <div id="questList"></div>
+  </section>
+
+  <section id="worldtab" class="panel tabpage hidden">
+    <h2>🗺 Khám phá thế giới</h2>
+    <div id="locations" class="location-list"></div>
+  </section>
+
+  <section class="panel log-panel">
+    <h2>📖 Nhật ký hành trình</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+</main>
+<footer>Tu Tiên Giới · Game trình duyệt · Tiến trình lưu trên thiết bị này</footer>
+<script src="game.js"></script>
+</body>
+</html>
