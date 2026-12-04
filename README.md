@@ -22,3 +22,11 @@ Lưu ý:
 - Thêm Đạo trưởng Thanh Vân tại Thanh Vân Sơn.
 - Thêm nhiệm vụ thu thập 3 linh thảo và phần thưởng.
 - Giữ nguyên khóa lưu tiến trình của bản 1.1.
+
+
+## Phiên bản 1.2.1 – sửa ổn định
+- Giữ nguyên toàn bộ tính năng và giao diện của 1.2.
+- Giảm thao tác lưu dữ liệu khi di chuyển: lưu định kỳ thay vì lưu ở mọi khung hình.
+- Không cập nhật lại toàn bộ bảng thông tin ở mỗi nhịp di chuyển; hoạt ảnh bản đồ vẫn chạy.
+- Chặn sự kiện kết thúc chạm không thuộc joystick đang được điều khiển.
+- Giữ nguyên khóa lưu `tienlo_pixel_save_v1` để tương thích tiến trình cũ.
